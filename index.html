@@ -44,23 +44,22 @@
 
         .ambient-bg {
             background: 
-                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.10) 0%, transparent 45%),
                 #070a12;
         }
 
         .glass-card {
-            background: rgba(19, 27, 46, 0.65);
+            background: rgba(19, 27, 46, 0.68);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .glass-card:hover {
-            border-color: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.16);
         }
 
-        /* Smooth Screen & Modal Transitions */
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(14px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -102,12 +101,12 @@
                 </div>
             </div>
 
-            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-amber-400/90 mb-2">Personal Video Vault</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-amber-400/90 mb-2">Cloud Video Vault</p>
             <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
                 Aditya Srivastava Sir
             </h1>
             <p class="text-sm text-slate-400 mb-8 leading-relaxed">
-                Your cloud-synced collection of saved videos and exact paused timestamps, accessible from any device.
+                Your real-time cloud-synced collection of saved videos and exact paused timestamps — accessible from any phone, tablet, or laptop.
             </p>
 
             <!-- Welcome Button -->
@@ -124,9 +123,9 @@
     <div id="home-screen" class="hidden min-h-screen flex flex-col">
         
         <!-- Top Navigation Header -->
-        <header class="sticky top-0 z-30 backdrop-blur-xl bg-studio-950/75 border-b border-white/10">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
-                <!-- Brand / Name -->
+        <header class="sticky top-0 z-30 backdrop-blur-xl bg-studio-950/80 border-b border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <!-- Brand / Name & Video Count -->
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-amber-500 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
                         <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -134,15 +133,21 @@
                         </svg>
                     </div>
                     <div class="truncate">
-                        <h2 class="font-display font-bold text-base sm:text-lg text-white truncate">Aditya Srivastava Sir</h2>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-display font-bold text-base sm:text-lg text-white truncate">Aditya Srivastava Sir</h2>
+                            <span id="video-count-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">0 videos</span>
+                        </div>
                         <p class="text-[11px] sm:text-xs text-slate-400">Saved Videos & Timestamps</p>
                     </div>
                 </div>
 
-                <!-- Right Controls: Cloud Sync Status + Lock -->
+                <!-- Right Controls: Live Cloud Sync Status + Lock -->
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                     <div id="sync-status" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-300">
-                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span id="sync-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                            <span id="sync-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+                        </span>
                         <span id="sync-text" class="hidden sm:inline">Connecting to Cloud...</span>
                         <span id="sync-text-mobile" class="sm:hidden">Syncing</span>
                     </div>
@@ -162,12 +167,12 @@
             <!-- Loading State -->
             <div id="loading-state" class="flex flex-col items-center justify-center py-24 text-center">
                 <div class="w-10 h-10 border-2 border-indigo-500/30 border-t-indigo-400 rounded-full animate-spin mb-4"></div>
-                <p class="text-sm text-slate-400">Loading your saved videos...</p>
+                <p class="text-sm text-slate-400">Syncing your videos from the cloud...</p>
             </div>
 
             <!-- Empty State: Centrally Located Plus Button -->
             <div id="empty-state" class="hidden flex-col items-center justify-center min-h-[60vh] text-center animate-fade-up">
-                <button id="center-add-btn" type="button" class="group relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-amber-500 p-[2px] shadow-2xl shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer mb-6">
+                <button id="center-add-btn" type="button" aria-label="Add your first video" class="group relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-amber-500 p-[2px] shadow-2xl shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer mb-6">
                     <div class="w-full h-full rounded-[22px] bg-studio-900/90 group-hover:bg-studio-900/60 transition-colors flex items-center justify-center">
                         <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -176,7 +181,7 @@
                 </button>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Add your first video</h3>
                 <p class="text-sm text-slate-400 max-w-sm">
-                    Tap the plus button to paste a YouTube or video link and save your paused timestamps forever.
+                    Tap the plus button to paste a YouTube or video link. Everything auto-saves to the cloud across all your devices.
                 </p>
             </div>
 
@@ -250,7 +255,7 @@
                             <input id="video-title-input" type="text" placeholder="Auto-filled from link (or type custom title)" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-950/80 border border-white/10 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all">
                         </div>
                         <div>
-                            <label for="video-desc-input" class="block text-xs font-medium text-slate-400 mb-1">Description / Notes</label>
+                            <label for="video-desc-input" class="block text-xs font-medium text-slate-400 mb-1">Description / Channel Info</label>
                             <textarea id="video-desc-input" rows="2" placeholder="Video description or your personal notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-950/80 border border-white/10 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-slate-200 placeholder-slate-500 outline-none transition-all resize-none"></textarea>
                         </div>
                     </div>
@@ -262,7 +267,7 @@
                         <!-- Paste Link Input -->
                         <div>
                             <label for="video-url-input" class="block text-sm font-semibold text-white mb-2">
-                                Paste YouTube link here or any video player link
+                                Paste YouTube link or any video player link here
                             </label>
                             <div class="relative">
                                 <input id="video-url-input" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" class="w-full pl-4 pr-10 py-3.5 rounded-2xl bg-studio-950/90 border border-white/15 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 text-sm text-white placeholder-slate-500 outline-none transition-all">
@@ -291,10 +296,11 @@
                                 </button>
                             </div>
 
-                            <!-- Revealed Timestamp Input Row -->
-                            <div id="modal-ts-input-row" class="hidden flex items-center gap-2 pt-1">
-                                <input id="modal-ts-input" type="text" placeholder="e.g. 12:45 or 1:05:20" class="flex-1 px-3.5 py-2.5 rounded-xl bg-studio-950 border border-white/15 focus:border-amber-400 text-sm text-white placeholder-slate-500 outline-none">
-                                <button id="modal-ts-confirm" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-studio-950 font-semibold text-xs transition-colors cursor-pointer">
+                            <!-- Revealed Timestamp Input Row (Time + Optional Short Label) -->
+                            <div id="modal-ts-input-row" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+                                <input id="modal-ts-input" type="text" placeholder="e.g. 12:45" class="sm:w-28 px-3 py-2.5 rounded-xl bg-studio-950 border border-white/15 focus:border-amber-400 text-sm text-white placeholder-slate-500 outline-none">
+                                <input id="modal-ts-label" type="text" placeholder="Optional label (e.g. Formula)" class="flex-1 px-3 py-2.5 rounded-xl bg-studio-950 border border-white/15 focus:border-amber-400 text-sm text-white placeholder-slate-500 outline-none">
+                                <button id="modal-ts-confirm" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-studio-950 font-semibold text-xs transition-colors cursor-pointer shrink-0">
                                     Add
                                 </button>
                             </div>
@@ -304,12 +310,12 @@
                         </div>
                     </div>
 
-                    <!-- Subtle Auto-Save Tip -->
-                    <div class="flex items-center gap-2 text-xs text-slate-400 bg-indigo-500/5 border border-indigo-500/15 rounded-xl px-3.5 py-2.5">
-                        <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <!-- Cloud Sync Info -->
+                    <div class="flex items-center gap-2 text-xs text-slate-400 bg-emerald-500/5 border border-emerald-500/15 rounded-xl px-3.5 py-2.5">
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                         </svg>
-                        <span>Saved directly to cloud. New videos appear at the top.</span>
+                        <span>Auto-saved to Firebase Cloud. Instantly synced across all devices.</span>
                     </div>
                 </div>
             </div>
@@ -320,7 +326,7 @@
                     Cancel
                 </button>
                 <button id="save-video-btn" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-amber-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-                    <span>Save Video</span>
+                    <span>Save</span>
                 </button>
             </div>
         </div>
@@ -365,7 +371,7 @@
         let db = null;
         let auth = null;
         let currentUser = null;
-        let videos = []; // In-memory state synced with Firestore
+        let videos = []; // Live cloud-synced state from Firestore
         let pendingTimestamps = []; // Timestamps being added inside the Add Video modal
         let videoIdToDelete = null;
         let urlFetchTimeout = null;
@@ -376,6 +382,8 @@
         const welcomeBtn = document.getElementById('welcome-btn');
         const lockBtn = document.getElementById('lock-btn');
 
+        const videoCountBadge = document.getElementById('video-count-badge');
+        const syncPing = document.getElementById('sync-ping');
         const syncDot = document.getElementById('sync-dot');
         const syncText = document.getElementById('sync-text');
         const syncTextMobile = document.getElementById('sync-text-mobile');
@@ -404,6 +412,7 @@
         const modalAddTsToggle = document.getElementById('modal-add-ts-toggle');
         const modalTsInputRow = document.getElementById('modal-ts-input-row');
         const modalTsInput = document.getElementById('modal-ts-input');
+        const modalTsLabel = document.getElementById('modal-ts-label');
         const modalTsConfirm = document.getElementById('modal-ts-confirm');
         const modalTsList = document.getElementById('modal-ts-list');
 
@@ -420,8 +429,8 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             const colors = type === 'error'
-                ? 'bg-rose-950/90 border-rose-500/40 text-rose-100'
-                : 'bg-studio-800/95 border-indigo-400/30 text-white';
+                ? 'bg-rose-950/95 border-rose-500/40 text-rose-100'
+                : 'bg-studio-800/95 border-emerald-400/30 text-white';
 
             toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2 animate-fade-up ${colors}`;
             toast.innerHTML = `
@@ -440,16 +449,19 @@
 
         function setSyncStatus(state) {
             if (state === 'synced') {
-                syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                syncText.textContent = 'Auto-Saved to Cloud';
-                syncTextMobile.textContent = 'Saved';
+                syncPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60';
+                syncDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
+                syncText.textContent = 'Cloud Synced';
+                syncTextMobile.textContent = 'Synced';
             } else if (state === 'syncing') {
-                syncDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-                syncText.textContent = 'Syncing...';
+                syncPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
+                syncDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400';
+                syncText.textContent = 'Syncing to Cloud...';
                 syncTextMobile.textContent = 'Syncing';
             } else {
-                syncDot.className = 'w-2 h-2 rounded-full bg-rose-400';
-                syncText.textContent = 'Offline Mode';
+                syncPing.className = 'hidden';
+                syncDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
+                syncText.textContent = 'Cloud Unavailable';
                 syncTextMobile.textContent = 'Offline';
             }
         }
@@ -462,6 +474,14 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
+        }
+
+        // Normalize timestamp entries (supports both legacy string "12:45" and object { time: "12:45", label: "Intro" })
+        function normalizeTimestamp(item) {
+            if (typeof item === 'string') {
+                return { time: item, label: '' };
+            }
+            return { time: item?.time || '', label: item?.label || '' };
         }
 
         // Extract YouTube Video ID from watch, youtu.be, shorts, embed URLs
@@ -480,7 +500,7 @@
 
         // Convert timestamp string like "12:45" or "1:05:20" to total seconds
         function timestampToSeconds(ts) {
-            const clean = ts.trim();
+            const clean = String(ts).trim();
             if (/^\d+$/.test(clean)) return parseInt(clean, 10);
             const parts = clean.split(':').map(Number);
             if (parts.some(isNaN)) return 0;
@@ -512,7 +532,7 @@
         // 3. Firebase Auth & Real-Time Firestore Listener
         // ------------------------------------------------------------
         function getVideosCollectionRef() {
-            // Strict public shared path so any device opening the link sees Aditya Srivastava Sir's exact saved list
+            // RULE 1: Strict public shared path so any device opening the link sees Aditya Srivastava Sir's exact cloud-saved list
             return collection(db, 'artifacts', appId, 'public', 'data', 'aditya_videos');
         }
 
@@ -521,6 +541,7 @@
                 setSyncStatus('offline');
                 loadingState.classList.add('hidden');
                 renderVideos();
+                showToast('Cloud database config not found in this environment.', 'error');
                 return;
             }
 
@@ -541,7 +562,7 @@
 
                 if (!currentUser) return;
 
-                // RULE 2: Simple collection query, sort in JS memory (newest first)
+                // RULE 2: Simple collection query, sort newest-first in JS memory
                 const colRef = getVideosCollectionRef();
                 onSnapshot(colRef, (snapshot) => {
                     const loaded = [];
@@ -559,13 +580,14 @@
                     console.error("Firestore snapshot error:", error);
                     setSyncStatus('offline');
                     loadingState.classList.add('hidden');
-                    showToast('Cloud sync error. Retrying...', 'error');
+                    showToast('Cloud sync interrupted. Check connection.', 'error');
                 });
             } catch (err) {
                 console.error("Firebase init error:", err);
                 setSyncStatus('offline');
                 loadingState.classList.add('hidden');
                 renderVideos();
+                showToast('Could not connect to cloud database.', 'error');
             }
         }
 
@@ -573,7 +595,11 @@
         // 4. Render Home Screen Video List
         // ------------------------------------------------------------
         function renderVideos() {
-            if (videos.length === 0) {
+            // Update header video count badge
+            const count = videos.length;
+            videoCountBadge.textContent = `${count} ${count === 1 ? 'video' : 'videos'}`;
+
+            if (count === 0) {
                 videoList.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
@@ -588,17 +614,19 @@
                 const ytId = extractYouTubeId(video.url);
                 const thumbUrl = video.thumbnail || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '');
                 const fallbackThumb = `https://placehold.co/640x360/131b2e/818cf8?text=Video+Link`;
-                const timestamps = Array.isArray(video.timestamps) ? video.timestamps : [];
+                const rawTimestamps = Array.isArray(video.timestamps) ? video.timestamps : [];
 
-                const timestampPillsHtml = timestamps.map((ts, idx) => {
-                    const tsLink = buildTimestampUrl(video.url, ts);
+                const timestampPillsHtml = rawTimestamps.map((item, idx) => {
+                    const { time, label } = normalizeTimestamp(item);
+                    const tsLink = buildTimestampUrl(video.url, time);
                     return `
                         <div class="inline-flex items-center rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold overflow-hidden group/pill">
-                            <a href="${escapeHtml(tsLink)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 hover:bg-amber-500/20 transition-colors flex items-center gap-1.5" title="Open video at ${escapeHtml(ts)}">
-                                <svg class="w-3 h-3 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <a href="${escapeHtml(tsLink)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 hover:bg-amber-500/20 transition-colors flex items-center gap-1.5" title="Open video at ${escapeHtml(time)}">
+                                <svg class="w-3 h-3 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span>${escapeHtml(ts)}</span>
+                                <span>${escapeHtml(time)}</span>
+                                ${label ? `<span class="text-amber-200/80 font-normal border-l border-amber-400/30 pl-1.5">${escapeHtml(label)}</span>` : ''}
                             </a>
                             <button type="button" data-action="remove-ts" data-video-id="${escapeHtml(video.id)}" data-ts-index="${idx}" title="Remove timestamp" class="pr-2 pl-1 py-1 text-amber-400/60 hover:text-rose-400 transition-colors cursor-pointer">
                                 &times;
@@ -654,7 +682,7 @@
                                     <!-- Inline Compact Timestamp Input (Hidden by default) -->
                                     <div id="inline-ts-box-${escapeHtml(video.id)}" class="hidden inline-flex items-center gap-1.5 bg-studio-950/90 border border-indigo-500/40 rounded-full pl-3 pr-1 py-0.5">
                                         <input type="text" id="inline-ts-input-${escapeHtml(video.id)}" placeholder="e.g. 14:30" class="w-20 sm:w-24 bg-transparent text-xs text-white placeholder-slate-500 outline-none" data-video-id="${escapeHtml(video.id)}">
-                                        <button type="button" data-action="save-inline-ts" data-video-id="${escapeHtml(video.id)}" title="Save timestamp" class="w-6 h-6 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white flex items-center justify-center transition-colors cursor-pointer">
+                                        <button type="button" data-action="save-inline-ts" data-video-id="${escapeHtml(video.id)}" title="Auto-save timestamp to cloud" class="w-6 h-6 rounded-full bg-indigo-500 hover:bg-indigo-400 text-white flex items-center justify-center transition-colors cursor-pointer">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                             </svg>
@@ -672,7 +700,6 @@
         // 5. Add Video Modal: Live Preview & Timestamp Handling
         // ------------------------------------------------------------
         function openAddModal() {
-            // Reset modal fields
             videoUrlInput.value = '';
             videoTitleInput.value = '';
             videoDescInput.value = '';
@@ -688,6 +715,7 @@
             renderPendingTimestamps();
             modalTsInputRow.classList.add('hidden');
             modalTsInput.value = '';
+            modalTsLabel.value = '';
 
             addModal.classList.remove('hidden');
             setTimeout(() => videoUrlInput.focus(), 100);
@@ -719,7 +747,7 @@
                 previewThumb.classList.remove('hidden');
                 previewPlaceholder.classList.add('hidden');
 
-                // Fetch real title & author via noembed
+                // Fetch real title & channel via noembed
                 previewLoading.classList.remove('hidden');
                 try {
                     const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(url)}`);
@@ -749,17 +777,20 @@
         function renderPendingTimestamps() {
             modalTsList.innerHTML = pendingTimestamps.map((ts, idx) => `
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-                    <span>${escapeHtml(ts)}</span>
+                    <span>${escapeHtml(ts.time)}</span>
+                    ${ts.label ? `<span class="text-amber-200/80 font-normal">· ${escapeHtml(ts.label)}</span>` : ''}
                     <button type="button" data-remove-pending="${idx}" class="text-amber-400/70 hover:text-rose-400 cursor-pointer">&times;</button>
                 </span>
             `).join('');
         }
 
         function addPendingTimestamp() {
-            const val = modalTsInput.value.trim();
-            if (!val) return;
-            pendingTimestamps.push(val);
+            const timeVal = modalTsInput.value.trim();
+            const labelVal = modalTsLabel.value.trim();
+            if (!timeVal) return;
+            pendingTimestamps.push({ time: timeVal, label: labelVal });
             modalTsInput.value = '';
+            modalTsLabel.value = '';
             renderPendingTimestamps();
             modalTsInput.focus();
         }
@@ -773,10 +804,15 @@
                 return;
             }
 
-            // If user typed a timestamp in the box but didn't click Add, include it automatically
+            if (!db || !currentUser) {
+                showToast('Cloud database is not connected yet. Please wait a moment.', 'error');
+                return;
+            }
+
+            // Include any typed timestamp if user didn't press Add
             const leftoverTs = modalTsInput.value.trim();
             if (leftoverTs) {
-                pendingTimestamps.push(leftoverTs);
+                pendingTimestamps.push({ time: leftoverTs, label: modalTsLabel.value.trim() });
             }
 
             const ytId = extractYouTubeId(url);
@@ -791,75 +827,63 @@
 
             closeAddModal();
 
-            if (db && currentUser) {
-                try {
-                    setSyncStatus('syncing');
-                    await addDoc(getVideosCollectionRef(), newVideo);
-                    setSyncStatus('synced');
-                    showToast('Video saved to cloud');
-                } catch (err) {
-                    console.error("Save error:", err);
-                    setSyncStatus('offline');
-                    showToast('Failed to save to cloud', 'error');
-                }
-            } else {
-                // Fallback in-memory update if offline
-                videos.unshift({ id: 'local-' + Date.now(), ...newVideo });
-                renderVideos();
-                showToast('Saved locally (Offline Mode)');
+            try {
+                setSyncStatus('syncing');
+                await addDoc(getVideosCollectionRef(), newVideo);
+                setSyncStatus('synced');
+                showToast('Saved to cloud across all devices');
+            } catch (err) {
+                console.error("Cloud save error:", err);
+                setSyncStatus('offline');
+                showToast('Failed to save to cloud', 'error');
             }
         }
 
         // ------------------------------------------------------------
-        // 6. Inline Timestamp Auto-Save & Delete Video Operations
+        // 6. Inline Timestamp Auto-Save & Delete Video (Cloud Only)
         // ------------------------------------------------------------
         async function addInlineTimestamp(videoId, newTs) {
             const cleanTs = newTs.trim();
             if (!cleanTs) return;
+            if (!db || !currentUser) {
+                showToast('Cloud database not connected.', 'error');
+                return;
+            }
 
             const target = videos.find(v => v.id === videoId);
             if (!target) return;
 
-            const updatedTimestamps = [...(Array.isArray(target.timestamps) ? target.timestamps : []), cleanTs];
+            const existing = Array.isArray(target.timestamps) ? target.timestamps : [];
+            const updatedTimestamps = [...existing, { time: cleanTs, label: '' }];
 
-            if (db && currentUser) {
-                try {
-                    setSyncStatus('syncing');
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'aditya_videos', videoId);
-                    await updateDoc(docRef, { timestamps: updatedTimestamps });
-                    setSyncStatus('synced');
-                    showToast(`Timestamp ${cleanTs} saved`);
-                } catch (err) {
-                    console.error("Update timestamp error:", err);
-                    showToast('Could not save timestamp', 'error');
-                }
-            } else {
-                target.timestamps = updatedTimestamps;
-                renderVideos();
-                showToast(`Timestamp ${cleanTs} added`);
+            try {
+                setSyncStatus('syncing');
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'aditya_videos', videoId);
+                await updateDoc(docRef, { timestamps: updatedTimestamps });
+                setSyncStatus('synced');
+                showToast(`Timestamp ${cleanTs} synced to cloud`);
+            } catch (err) {
+                console.error("Update timestamp error:", err);
+                showToast('Could not save timestamp to cloud', 'error');
             }
         }
 
         async function removeTimestamp(videoId, tsIndex) {
+            if (!db || !currentUser) return;
             const target = videos.find(v => v.id === videoId);
             if (!target || !Array.isArray(target.timestamps)) return;
 
             const updatedTimestamps = target.timestamps.filter((_, idx) => idx !== tsIndex);
 
-            if (db && currentUser) {
-                try {
-                    setSyncStatus('syncing');
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'aditya_videos', videoId);
-                    await updateDoc(docRef, { timestamps: updatedTimestamps });
-                    setSyncStatus('synced');
-                    showToast('Timestamp removed');
-                } catch (err) {
-                    console.error("Remove timestamp error:", err);
-                    showToast('Could not remove timestamp', 'error');
-                }
-            } else {
-                target.timestamps = updatedTimestamps;
-                renderVideos();
+            try {
+                setSyncStatus('syncing');
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'aditya_videos', videoId);
+                await updateDoc(docRef, { timestamps: updatedTimestamps });
+                setSyncStatus('synced');
+                showToast('Timestamp removed');
+            } catch (err) {
+                console.error("Remove timestamp error:", err);
+                showToast('Could not remove timestamp', 'error');
             }
         }
 
@@ -878,31 +902,29 @@
 
         async function confirmDeleteVideo() {
             if (!videoIdToDelete) return;
+            if (!db || !currentUser) {
+                showToast('Cloud database not connected.', 'error');
+                return;
+            }
+
             const idToRemove = videoIdToDelete;
             closeDeleteModal();
 
-            if (db && currentUser) {
-                try {
-                    setSyncStatus('syncing');
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'aditya_videos', idToRemove);
-                    await deleteDoc(docRef);
-                    setSyncStatus('synced');
-                    showToast('Video deleted permanently');
-                } catch (err) {
-                    console.error("Delete error:", err);
-                    showToast('Failed to delete video', 'error');
-                }
-            } else {
-                videos = videos.filter(v => v.id !== idToRemove);
-                renderVideos();
-                showToast('Video deleted');
+            try {
+                setSyncStatus('syncing');
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'aditya_videos', idToRemove);
+                await deleteDoc(docRef);
+                setSyncStatus('synced');
+                showToast('Video deleted from cloud');
+            } catch (err) {
+                console.error("Delete error:", err);
+                showToast('Failed to delete video', 'error');
             }
         }
 
         // ------------------------------------------------------------
         // 7. Event Listeners
         // ------------------------------------------------------------
-        // Welcome -> Home transition
         welcomeBtn.addEventListener('click', () => {
             welcomeScreen.style.opacity = '0';
             welcomeScreen.style.pointerEvents = 'none';
@@ -912,7 +934,6 @@
             }, 350);
         });
 
-        // Lock -> Back to Welcome
         lockBtn.addEventListener('click', () => {
             homeScreen.classList.add('hidden');
             welcomeScreen.classList.remove('hidden');
@@ -922,14 +943,12 @@
             });
         });
 
-        // Open/Close Add Video Modal
         centerAddBtn.addEventListener('click', openAddModal);
         fabAddBtn.addEventListener('click', openAddModal);
         closeModalX.addEventListener('click', closeAddModal);
         cancelModalBtn.addEventListener('click', closeAddModal);
         saveVideoBtn.addEventListener('click', saveNewVideo);
 
-        // Live URL Preview on Paste/Input
         videoUrlInput.addEventListener('input', (e) => {
             clearTimeout(urlFetchTimeout);
             urlFetchTimeout = setTimeout(() => handleUrlPreview(e.target.value), 300);
@@ -943,7 +962,6 @@
             videoUrlInput.focus();
         });
 
-        // Optional Timestamp controls inside Add Modal
         modalAddTsToggle.addEventListener('click', () => {
             modalTsInputRow.classList.toggle('hidden');
             if (!modalTsInputRow.classList.contains('hidden')) {
@@ -958,6 +976,12 @@
                 addPendingTimestamp();
             }
         });
+        modalTsLabel.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addPendingTimestamp();
+            }
+        });
 
         modalTsList.addEventListener('click', (e) => {
             const btn = e.target.closest('[data-remove-pending]');
@@ -967,7 +991,6 @@
             renderPendingTimestamps();
         });
 
-        // Delegated Events on Video List (Inline Timestamp Add, Remove Timestamp, Delete Video)
         videoList.addEventListener('click', (e) => {
             const deleteBtn = e.target.closest('[data-action="delete-video"]');
             if (deleteBtn) {
@@ -1008,7 +1031,6 @@
             }
         });
 
-        // Press Enter in inline timestamp input to auto-save immediately
         videoList.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && e.target.matches('input[id^="inline-ts-input-"]')) {
                 e.preventDefault();
@@ -1020,11 +1042,9 @@
             }
         });
 
-        // Delete Modal Controls
         cancelDeleteBtn.addEventListener('click', closeDeleteModal);
         confirmDeleteBtn.addEventListener('click', confirmDeleteVideo);
 
-        // Escape key closes modals
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (!addModal.classList.contains('hidden')) closeAddModal();
@@ -1032,7 +1052,7 @@
             }
         });
 
-        // Initialize Cloud Sync on Load
+        // Start Real-Time Cloud Sync on Load
         initCloudSync();
     </script>
 </body>
